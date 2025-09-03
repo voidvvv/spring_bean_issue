@@ -19,7 +19,10 @@ when detect circular reference in first round (initial ``TestA``, find circular 
 but at the next round (initial ``TestB``, find circular reference between ``TestA`` & ``TestB``), this check could not find the dependent between TestA and TestB, then the application start up successfully with illegal bean.
 
 the root cause of this issue should be class ``org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.AutowiredFieldElement#inject``, when spring find the illegal bean in first round (initial ``TestA``, find circular reference between ``TestA`` & ``TestB``),  in the ``org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.AutowiredFieldElement.resolveFieldValue``, the dependent mapping between these two beans was build, and then the cached flag in ``AutowiredFieldElement`` was set to true
-during abandon process, the dependent mapping was clear. but the cached flag in ``AutowiredFieldElement`` was not reset to false, so at the next round (initial ``TestB``, find circular reference between ``TestA`` & ``TestB``), the dependent mapping between these two beans was not build again, the check logic think there is no dependent between TestA and TestB,
+![img_1.png](img_1.png)
+during abandon process, the dependent mapping was clear. but the cached flag in ``AutowiredFieldElement`` was not reset to false, 
+so at the next round (initial ``TestB``, find circular reference between ``TestA`` & ``TestB``), the dependent mapping between these two beans was not build again, the check logic think there is no dependent between TestA and TestB,
+![img_2.png](img_2.png)
 then the application start up successfully with illegal bean.
 
 
