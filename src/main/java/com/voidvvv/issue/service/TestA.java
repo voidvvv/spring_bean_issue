@@ -1,12 +1,14 @@
-package com.voidvvv.issue.c;
+package com.voidvvv.issue.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-public class TestB {
+@Order(1)
+public class TestA {
     @Autowired
-    private TestA testA;
+    private TestB testB;
 
     private String name;
 
@@ -19,10 +21,10 @@ public class TestB {
     }
 
     public String hello () {
-        return "hello B" + this.getName();
+        return "hello A" + this.getName();
     }
 
     public String otherName () {
-        return testA.getName();
+        return testB.getName();
     }
 }

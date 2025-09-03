@@ -1,13 +1,20 @@
 package com.voidvvv.issue.api;
 
-import com.voidvvv.issue.c.TestA;
-import com.voidvvv.issue.c.TestB;
+import com.voidvvv.issue.service.TestA;
+import com.voidvvv.issue.service.TestB;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-//@RestController
+
+/**
+ * if we use this controller in non-laze mode, then the application will fail to start due to
+ * different version of spring bean
+ */
+@RestController
+//@Lazy
 @RequestMapping("/test")
 public class TestController {
     @Autowired
@@ -15,7 +22,6 @@ public class TestController {
 
     @Autowired
     private TestB testB;
-
 
     @GetMapping("/show")
     public String show() {
