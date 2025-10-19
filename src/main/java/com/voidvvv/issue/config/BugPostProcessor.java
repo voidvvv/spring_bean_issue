@@ -11,14 +11,23 @@ public class BugPostProcessor implements BeanPostProcessor {
 
     @Override
     public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
-        if (TestA.class.isAssignableFrom(bean.getClass())) {
+
+        if (bean instanceof TestA) {
             System.out.println("Modifying TestA bean before initialization");
-            return new TestA(); // use another object to replace it
+            TestA testA = (TestA) bean;
+            if (testA.getName() == null) {
+                testA.setName("DefaultNameFromPostProcessor-A");
+            }
         }
-        if (TestB.class.isAssignableFrom(bean.getClass())) {
+
+        if (bean instanceof TestB) {
             System.out.println("Modifying TestB bean before initialization");
-            return new TestB(); // use another object to replace it
+            TestB testB = (TestB) bean;
+            if (testB.getName() == null) {
+                testB.setName("DefaultNameFromPostProcessor-B");
+            }
         }
-        return bean; // return original bean
+
+        return bean;
     }
 }
